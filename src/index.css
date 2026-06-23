@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #071B34;
+  --color-navy-light: #0F2B4D;
+  --color-navy-dark: #051428;
+  --color-orange: #FF6B35;
+  --color-orange-light: #FF8C61;
+  --color-orange-dark: #E55A2B;
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-float: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #071B34;
+    background-color: #ffffff;
+  }
+}
+
+@layer utilities {
+  .section-padding    { @apply py-20 lg:py-32; }
+  .container-custom   { @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8; }
+
+  .shadow-card  { box-shadow: 0 20px 40px rgba(7,27,52,0.15); }
+  .shadow-glow  { box-shadow: 0 0 40px rgba(255,107,53,0.3); }
+
+  .animate-float       { animation: float 6s ease-in-out infinite; }
+  .animate-pulse-slow  { animation: pulse 4s cubic-bezier(0.4,0,0.6,1) infinite; }
+  .animate-fade-up     { animation: fadeUp 0.8s ease-out forwards; }
+
+  .glass-card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 1rem;
+  }
+}
